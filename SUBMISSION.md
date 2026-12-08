@@ -1,5 +1,7 @@
 # SemakBelian: hackathon submission
 
+**Live app:** https://semakbelian-submission.onrender.com/#/
+
 **Repository:** https://github.com/derrick0214/SemakBelian-Submission
 
 **Demo video:** https://derrick0214.github.io/SemakBelian-Submission/

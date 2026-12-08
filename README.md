@@ -2,6 +2,8 @@
 
 SemakBelian is a local procurement reconciliation prototype for Malaysian food and beverage businesses. It compares a purchase order, a delivery order and a supplier invoice, then lets finance review the evidence before approval.
 
+**Live app:** https://semakbelian-submission.onrender.com/#/
+
 **Demo video, live app and project description:** see [SUBMISSION.md](SUBMISSION.md).
 
 Try it with the three synthetic sample documents in `backend/demo-data/`: `PO-1001.pdf`, `DO-1001.pdf` and `INV-1001.pdf`. Without a database setting the app runs in demo mode with no sign-in.
