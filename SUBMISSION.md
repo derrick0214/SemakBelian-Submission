@@ -2,6 +2,8 @@
 
 **Repository:** https://github.com/derrick0214/SemakBelian-Submission
 
+**Demo video:** https://derrick0214.github.io/SemakBelian-Submission/
+
 ## Project description
 
 **SemakBelian** ("check the purchase" in Malay) helps Malaysian food and beverage businesses stop paying for what they did not order or receive.

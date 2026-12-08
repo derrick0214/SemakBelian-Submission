@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SemakBelian demo video</title>
+<style>
+/* VOICE: plain and factual, a product demo for judges.
+   IDEA: the app's own ledger page, with the video as the one document on it.
+   PICTURE: the video player, large, first.
+   COLOUR and TYPE: ledger grey-green ground, ink navy text, stamp violet links; system sans.
+   LAYOUT: logo, title, video, then a short line of links. */
+:root { color-scheme: light dark; --bg: light-dark(#E9EDEB, #141A28); --ink: light-dark(#1F2A44, #E6EAF2); --soft: light-dark(#5B6577, #A7B0C2); --link: light-dark(#4B3FA8, #A99CF5); --rule: light-dark(#C6CECB, #2C364C); }
+:root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: clamp(20px, 4vw, 48px) max(4vw, 16px); }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+header img { width: 190px; height: auto; display: block; }
+:root[data-theme=dark] header img { background: #E9EDEB; border-radius: 6px; padding: 6px 8px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) header img { background: #E9EDEB; border-radius: 6px; padding: 6px 8px; } }
+h1 { font-size: clamp(24px, 3.4vw, 36px); line-height: 1.1; margin: 0 0 6px; text-wrap: balance; }
+.sub { color: var(--soft); margin: 0 0 20px; max-width: 64ch; }
+video { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 900; background: #1F2A44; border-radius: 4px; box-shadow: 0 2px 0 rgba(31,42,68,.12), 0 10px 30px -12px rgba(31,42,68,.45); }
+.links { display: flex; gap: 10px 24px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 15px; }
+.links a { color: var(--link); font-weight: 600; }
+.note { color: var(--soft); font-size: 13px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="logo.png" alt="SemakBelian"></header>
+  <h1>SemakBelian demo</h1>
+  <p class="sub">Three-way matching of the purchase order, the signed delivery order and the supplier invoice for Malaysian restaurants, with AI agents built on ILMU. 2 minutes 21 seconds.</p>
+  <video controls preload="metadata" playsinline poster="poster.jpg">
+    <source src="SemakBelian-demo.mp4" type="video/mp4">
+    Your browser cannot play this video.
+  </video>
+  <div class="links">
+    <a href="https://github.com/derrick0214/SemakBelian-Submission">Source code on GitHub</a>
+    <a href="https://github.com/derrick0214/SemakBelian-Submission/blob/main/SUBMISSION.md">Project description</a>
+  </div>
+  <p class="note">Recorded from the running app with synthetic sample documents. Narration generated with ILMU text-to-speech.</p>
+</main>
+</body>
+</html>
