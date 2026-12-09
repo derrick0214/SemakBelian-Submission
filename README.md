@@ -1,12 +1,63 @@
 # SemakBelian
 
-SemakBelian is a local procurement reconciliation prototype for Malaysian food and beverage businesses. It compares a purchase order, a delivery order and a supplier invoice, then lets finance review the evidence before approval.
+- **Demo video:** https://derrick0214.github.io/SemakBelian-Submission/
+- **Live demo:** https://semakbelian-v1-800464878357.asia-southeast1.run.app/ (no sign-in, synthetic sample data)
+- **Code:** the app code here is exactly the submitted version (commit 9e3efe6)
 
-**Live app:** https://semakbelian-submission.onrender.com/#/
+## Why the live link changed
 
-**Demo video, live app and project description:** see [SUBMISSION.md](SUBMISSION.md).
+The live link in our submission (semakbelian-submission.onrender.com) stopped opening, so we moved the same submitted version to a new server. The app's code was not changed.
 
-Try it with the three synthetic sample documents in `backend/demo-data/`: `PO-1001.pdf`, `DO-1001.pdf` and `INV-1001.pdf`. Without a database setting the app runs in demo mode with no sign-in.
+- **Cause:** the free Render server has 512 MB of memory. The submitted version keeps its demo database in memory and needs about 800 MB at start, so the server ran out of memory and the page did not load.
+- **Fix:** we deployed the submitted code unchanged (commit [9e3efe6](https://github.com/derrick0214/SemakBelian-Submission/tree/9e3efe6c96c5331467e624e1fab3bc694b4b8f24)) to Google Cloud Run with 2 GB of memory, with the ILMU AI features turned on. No features were added and nothing was fixed in the code. This commit only updates this README, adds the final demo video and removes the old SUBMISSION.md.
+- **First visit:** the server sleeps when nobody uses it, so the first page can take 10 to 30 seconds to load. Demo data is cleared when it sleeps.
+
+To try it, open **Check a delivery** and upload the three sample files `PO-1001.pdf`, `DO-1001.pdf` and `INV-1001.pdf` from `backend/demo-data/`. SemakBelian shows **RM180.00 to query**.
+
+## About SemakBelian
+
+**SemakBelian** ("check the purchase" in Malay) helps Malaysian restaurants, cafés and other food and beverage businesses stop paying for goods they did not order or did not receive. It reads the purchase order (PO), the signed delivery order (DO) and the supplier's invoice, matches them line by line, and shows finance exactly what to query before the invoice is paid.
+
+Three AI agents built on the [ILMU API](https://docs.ilmu.ai) from YTL AI Labs do the reading, checking and writing. Fixed rules calculate every amount, and finance makes the decision.
+
+**Built with:** React, TypeScript, Node.js, PostgreSQL and the ILMU API (chat, vision, and text to speech for the demo narration).
+
+## Problem statement
+
+Restaurants pay supplier invoices every day without checking them line by line, so small overcharges get paid without anyone noticing.
+
+Each purchase leaves three documents. The PO says what was ordered and at what price. The DO, signed at the back door, says what actually arrived. The invoice says what the supplier wants to be paid.
+
+These three rarely get compared:
+
+- **Invoices pile up.** The finance staff or owner who pays them is usually not the person who signed for the goods.
+- **Documents are messy.** They come as PDFs, scans and phone photos, in English, Bahasa Malaysia or Chinese.
+- **Names don't match.** The same product is "Minyak Masak 5L" on the invoice and "Cooking Oil 5L" on the PO.
+
+So differences slip through: two cartons billed but never delivered, a unit price a few ringgit above what was agreed, or an item nobody ordered. Each one is small, but they repeat every day across every supplier. Spreadsheets and accounting software don't fix it, because the hard part is getting the lines off three different documents and lining them up, not the arithmetic.
+
+## Solution
+
+SemakBelian does the three-way match for the business, and a person makes every payment decision.
+
+1. **Upload** the PO, the signed DO and the invoice as PDFs, scans or phone photos.
+2. **The Document Agent reads them.** Text PDFs are read directly. Scans and photos are read by ILMU's vision model (`ilmu-vision-v1.3`). When the supplier names a product differently, ILMU (`ilmu-mini-v3.3`) suggests the matching PO line, and finance confirms it.
+3. **The Audit Agent checks every line** with fixed, auditable rules using exact decimal money. It separates quantities not delivered from prices above the PO and links each figure back to the page it was read from. ILMU drafts an explanation and a message to the supplier in English, Bahasa Malaysia or Chinese.
+4. **Finance decides.** They approve, or put the invoice on hold and send the message. An invoice cannot be approved until every difference is explained, and a supplier invoice can be approved only once.
+5. **The Intelligence Agent learns from approved invoices only.** It builds a price history and writes purchasing and negotiation advice from those facts.
+
+**Example from the demo:** the invoice charges 20 cartons of cooking oil at RM45.00. The PO agreed RM40.00 and the signed DO shows 18 cartons. SemakBelian flags **RM180.00 to query**: RM90.00 for the 2 cartons that never arrived, and RM90.00 for the price above the PO.
+
+## Why choose SemakBelian
+
+- **It catches money before it is paid.** Every check ends in a clear amount to query and where it comes from, not a vague warning.
+- **AI never sets an amount.** ILMU reads documents, pairs product names and writes explanations. Every figure comes from the rule engine, and an AI draft that uses a number the rules did not calculate is rejected.
+- **Every number has evidence.** Each difference links back to the PO, DO and invoice lines it came from and to the original file, so finance can show the supplier exactly what is wrong.
+- **Built for how Malaysian kitchens buy.** It reads phone photos and scans, writes in English, Bahasa Malaysia and Chinese, and pairs products that suppliers name differently.
+- **Finance stays in control.** Agents assist and people decide. An invoice can't be approved twice, and every agent step is logged.
+- **Data stays close to home.** ILMU processes data in Malaysia, and each request asks ILMU not to keep the content (`X-ILMU-No-Capture`).
+
+**Status:** a working prototype, tested so far only by our team with synthetic sample documents. Our next step is a trial with a food and beverage operator using anonymised supplier documents.
 
 ## Development
 
