@@ -1,6 +1,6 @@
 # SemakBelian
 
-- **Demo video:** https://derrick0214.github.io/SemakBelian-Submission/
+- **Demo video:** (https://drive.google.com/file/d/1qP0_-oZyQAuNOn-05gBKV8_2_EnMn-5u/view?usp=sharing)
 - **Live demo:** https://semakbelian-v1-800464878357.asia-southeast1.run.app/ (no sign-in, synthetic sample data)
 - **Code:** the app code here is exactly the submitted version (commit 9e3efe6)
 
